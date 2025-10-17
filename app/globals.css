@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.range{
+    --range-shdw: #EF5B00;
+}
+
+.checkbox:checked, .checkbox[checked="true"], .checkbox[aria-checked="true"] {
+    background-repeat: no-repeat;
+    animation: checkmark var(--animation-input, 0.2s) ease-out;
+    background-color: #EF5B00;
+    background-image: linear-gradient(-45deg, transparent 65%, #EF5B00 65.99%),
+      linear-gradient(45deg, transparent 75%, #EF5B00 75.99%),
+      linear-gradient(-45deg, #EF5B00 40%, transparent 40.99%),
+      linear-gradient(
+        45deg,
+        #EF5B00 30%,
+        white 30.99%,
+        white 40%,
+        transparent 40.99%
+      ),
+      linear-gradient(-45deg, white 50%, #EF5B00 50.99%);
+}
