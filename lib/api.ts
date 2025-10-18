@@ -1,7 +1,7 @@
 import config from './config';
 
 export const apiClient = {
-  baseUrl: config.apiBaseUrl,
+  baseUrl: 'http://localhost:3001',
   
   async request(endpoint: string, options: RequestInit = {}) {
     const url = `${this.baseUrl}${endpoint}`;

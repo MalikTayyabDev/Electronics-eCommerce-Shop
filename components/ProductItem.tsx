@@ -22,20 +22,20 @@ const ProductItem = ({
   color: string;
 }) => {
   const imageSrc = product.mainImage
-    ? product.mainImage.startsWith('/') ? product.mainImage : `/${product.mainImage}`
+    ? `/${encodeURI(product.mainImage.replace(/^\/+/, ''))}`
     : "/product_placeholder.jpg";
 
   const formattedPrice = (product.price / 100).toFixed(2);
 
   return (
-    <div className="flex flex-col items-center gap-y-2">
+    <div className="flex flex-col items-center gap-y-4">
       <Link href={`/product/${product.slug}`}>
         <Image
           src={imageSrc}
           width="0"
           height="0"
           sizes="100vw"
-          className="w-auto h-[300px]"
+          className="w-auto h-[250px] object-cover rounded-lg"
           alt={sanitize(product?.title) || "Product image"}
         />
       </Link>
@@ -43,8 +43,8 @@ const ProductItem = ({
         href={`/product/${product.slug}`}
         className={
           color === "black"
-            ? `text-xl text-black font-normal mt-2 uppercase`
-            : `text-xl text-white font-normal mt-2 uppercase`
+            ? `text-lg text-black font-semibold mt-2 uppercase hover:underline`
+            : `text-lg text-white font-semibold mt-2 uppercase hover:underline`
         }
       >
         {sanitize(product.title)}
@@ -52,8 +52,8 @@ const ProductItem = ({
       <p
         className={
           color === "black"
-            ? "text-lg text-black font-semibold"
-            : "text-lg text-white font-semibold"
+            ? "text-xl text-black font-bold"
+            : "text-xl text-white font-bold"
         }
       >
         ${formattedPrice}
@@ -62,9 +62,9 @@ const ProductItem = ({
       <ProductItemRating productRating={product?.rating} />
       <Link
         href={`/product/${product?.slug}`}
-        className="block flex justify-center items-center w-full uppercase bg-white px-0 py-2 text-base border border-black border-gray-300 font-bold text-blue-600 shadow-sm hover:bg-black hover:bg-gray-100 focus:outline-none focus:ring-2"
+        className="block w-full text-center uppercase bg-primary text-white py-3 px-6 rounded-lg font-bold hover:bg-accent transition-colors"
       >
-        <p>View product</p>
+        View product
       </Link>
     </div>
   );

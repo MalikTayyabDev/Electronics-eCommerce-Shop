@@ -5,7 +5,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, email, password } = body;
 
-    const response = await fetch('http://localhost:3001/users', {
+    const response = await fetch('http://localhost:3001/api/users', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

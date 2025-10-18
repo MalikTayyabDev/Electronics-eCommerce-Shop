@@ -44,7 +44,7 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
   }
 
   const mainImageSrc = product?.mainImage
-    ? product.mainImage.startsWith('/') ? product.mainImage : `/${product.mainImage}`
+    ? `/${product.mainImage.replace(/^\/+/, '')}`
     : "/product_placeholder.jpg";
 
   const formattedPrice = (product?.price / 100).toFixed(2);
@@ -63,7 +63,7 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
             />
             <div className="flex justify-around mt-5 flex-wrap gap-y-1 max-[500px]:justify-center max-[500px]:gap-x-1">
               {images?.map((imageItem: ImageItem, key: number) => {
-                const galleryImageSrc = imageItem.image.startsWith('/') ? imageItem.image : `/${imageItem.image}`;
+                const galleryImageSrc = `/${imageItem.image.replace(/^\/+/, '')}`;
                 return (
                   <Image
                     key={imageItem.imageID + key}

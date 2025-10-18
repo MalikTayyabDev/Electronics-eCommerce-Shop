@@ -61,3 +61,15 @@
 - [ ] Test: Prod URLs, end-to-end flows.
 
 Progress updated after each step. Current: Starting Phase 1.
+
+## Debug and Fix Phase (Current Focus)
+- [x] Update TODO.md with steps
+- [x] Fix image paths in components (match public/ filenames with spaces) - No major mismatches found; category icons use spaces, product images use placeholder
+- [ ] Upgrade NextAuth to v5 (install beta, update route.ts, types, middleware) - Reverted to v4 for stability; v5 beta caused import errors
+- [x] Update register API to call backend and auto-signIn
+- [x] Remove unused mysql dep from server/package.json
+- [ ] Test full e-commerce flows: Home -> Shop (products/filter) -> Product detail -> Add to cart -> Checkout -> Orders
+- [ ] Test auth: Login/Register with demo users, role redirects (admin/vendor/customer)
+- [ ] Test admin dashboard: CRUD users/products/orders
+- [ ] Fix any remaining errors (console, 404s, fetches)
+- [ ] Git commit fixes and push to GitHub

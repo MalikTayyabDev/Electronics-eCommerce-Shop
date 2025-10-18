@@ -1,6 +1,6 @@
 "use client";
 import { CustomButton, SectionTitle } from "@/components";
-import { useSession } from "next-auth/react";
+import { useSession, signIn } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -25,9 +25,18 @@ const RegisterPage = () => {
   
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    const email = e.target[2].value;
-    const password = e.target[3].value;
-    const confirmPassword = e.target[4].value;
+    const formData = new FormData(e.target);
+    const name = formData.get('name') as string;
+    const lastname = formData.get('lastname') as string;
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+    const confirmPassword = formData.get('confirmpassword') as string;
+
+    if (!name || !lastname) {
+      setError("Name and lastname are required");
+      toast.error("Name and lastname are required");
+      return;
+    }
 
     if (!isValidEmail(email)) {
       setError("Email is invalid");
@@ -55,6 +64,7 @@ const RegisterPage = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          name: `${name} ${lastname}`,
           email,
           password,
         }),
@@ -64,8 +74,20 @@ const RegisterPage = () => {
 
       if (res.ok) {
         setError("");
-        toast.success("Registration successful");
-        router.push("/login");
+        // Auto sign in
+        const signInRes = await signIn('credentials', {
+          email,
+          password,
+          redirect: false,
+        });
+
+        if (signInRes?.ok) {
+          toast.success("Registration successful");
+          router.push("/");
+        } else {
+          toast.success("Registration successful, please login");
+          router.push("/login");
+        }
       } else {
         // Handle different types of errors
         if (data.details && Array.isArray(data.details)) {

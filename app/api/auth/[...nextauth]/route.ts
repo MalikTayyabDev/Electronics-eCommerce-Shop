@@ -1,31 +1,9 @@
-import NextAuth, { NextAuthOptions } from "next-auth"
-import CredentialsProvider from "next-auth/providers/credentials"
+import NextAuth from "next-auth"
+import Credentials from "next-auth/providers/credentials"
 
-declare module "next-auth" {
-  interface Session {
-    user: {
-      id: string
-      name: string
-      email: string
-      role: "ADMIN" | "VENDOR" | "CUSTOMER"
-    }
-  }
-  interface User {
-    id: string
-    name: string
-    email: string
-    role: "ADMIN" | "VENDOR" | "CUSTOMER"
-  }
-  interface JWT {
-    id: string
-    name: string
-    role: "ADMIN" | "VENDOR" | "CUSTOMER"
-  }
-}
-
-const authOptions: NextAuthOptions = {
+const handler = NextAuth({
   providers: [
-    CredentialsProvider({
+    Credentials({
       name: "credentials",
       credentials: {
         email: { label: "Email", type: "email", placeholder: "jsmith@example.com" },
@@ -85,8 +63,6 @@ const authOptions: NextAuthOptions = {
     signIn: '/login',
   },
   secret: process.env.NEXTAUTH_SECRET,
-}
-
-const handler = NextAuth(authOptions)
+})
 
 export { handler as GET, handler as POST }

@@ -57,7 +57,7 @@ async function insertDemoProducts() {
         inStock: 50,
         merchant: { connect: { id: merchantId } },
         manufacturer: 'Dell',
-        mainImage: '/product_placeholder.jpg',
+        mainImage: 'laptop 1.webp',
         slug: 'dell-xps-13'
       },
       {
@@ -68,7 +68,7 @@ async function insertDemoProducts() {
         inStock: 30,
         merchant: { connect: { id: merchantId } },
         manufacturer: 'Apple',
-        mainImage: '/product_placeholder.jpg',
+        mainImage: 'smart phone 1.png',
         slug: 'iphone-15-pro'
       },
       {
@@ -79,7 +79,7 @@ async function insertDemoProducts() {
         inStock: 100,
         merchant: { connect: { id: merchantId } },
         manufacturer: 'Sony',
-        mainImage: '/product_placeholder.jpg',
+        mainImage: 'headphones 1.png',
         slug: 'sony-wh-1000xm5'
       },
       {
@@ -90,7 +90,7 @@ async function insertDemoProducts() {
         inStock: 20,
         merchant: { connect: { id: merchantId } },
         manufacturer: 'Canon',
-        mainImage: '/product_placeholder.jpg',
+        mainImage: 'camera 1.png',
         slug: 'canon-eos-r5'
       },
       {
@@ -101,7 +101,7 @@ async function insertDemoProducts() {
         inStock: 75,
         merchant: { connect: { id: merchantId } },
         manufacturer: 'HP',
-        mainImage: '/product_placeholder.jpg',
+        mainImage: 'printer 1.png',
         slug: 'hp-laserjet'
       }
     ];
